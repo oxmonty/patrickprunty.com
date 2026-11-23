@@ -118,7 +118,7 @@
 						onmouseleave={() => (preview = null)}
 						>{entry.title}{#if isExternal(entry.href)}<span
 								aria-hidden="true"
-								class="external-arrow">&#8599;</span
+								class="external-arrow"></span
 							>{/if}</a
 					>{#if entry.draft}<DraftBadge />{/if}
 				</h3>

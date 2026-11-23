@@ -88,7 +88,7 @@
 		otherwise announce "north east arrow" and still not mention the tab change.
 	-->
 	<a {href} target="_blank" rel="noopener noreferrer" aria-label="{label} (opens in a new tab)"
-		>{label}<span aria-hidden="true" class="external-arrow">&#8599;</span></a
+		>{label}<span aria-hidden="true" class="external-arrow"></span></a
 	>
 {/snippet}
 

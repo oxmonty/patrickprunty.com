@@ -28,7 +28,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Spotify (opens in a new tab)"
-						>Spotify<span aria-hidden="true" class="external-arrow">&#8599;</span></a
+						>Spotify<span aria-hidden="true" class="external-arrow"></span></a
 					>, and I'm originally from Dublin, Ireland.
 				</p>
 				<p>
@@ -38,7 +38,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Endurance sports events on Strava (opens in a new tab)"
-						>endurance sports events<span aria-hidden="true" class="external-arrow">&#8599;</span
+						>endurance sports events<span aria-hidden="true" class="external-arrow"></span
 						></a
 					>, and explore different forms of creative digital media.
 				</p>
