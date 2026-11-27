@@ -301,6 +301,8 @@ body {
 .editorial a {
 	color: inherit;
 	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.1em;
 }
 
 /*
