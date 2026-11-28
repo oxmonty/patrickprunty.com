@@ -219,6 +219,8 @@
 	 */
 	.cols h3 {
 		font-weight: 500;
+		/* The link supplies the underline; a heading underline would paint a second one. */
+		text-decoration: none;
 	}
 
 	/*
