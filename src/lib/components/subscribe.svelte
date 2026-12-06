@@ -62,6 +62,16 @@
 		margin-top: 4rem;
 	}
 
+	/*
+	 * Only ~300px of page sits below the form, less than a phone keyboard, so
+	 * the focus scroll hits the end of the page with the row still underneath.
+	 * Safari makes its own room; Chrome on iOS doesn't. Added on focus, so the
+	 * resting layout is unchanged.
+	 */
+	:global(html:has(.subscribe input:focus)) :global(body) {
+		padding-bottom: 50svh;
+	}
+
 	label {
 		display: block;
 		margin-bottom: 0.6rem;
@@ -110,9 +120,6 @@
 		flex: 1;
 		min-width: 0;
 		padding: 0;
-		/* Room the focus scroll leaves under the field, for Chrome on iOS's bottom
-		   toolbar. The inset is 0 unless app.html opts into viewport-fit=cover. */
-		scroll-margin-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 		border: none;
 		background: none;
 		font: inherit;
