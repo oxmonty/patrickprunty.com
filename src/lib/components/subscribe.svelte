@@ -24,6 +24,36 @@
 
 		return { destroy: () => observer.disconnect() };
 	};
+
+	/**
+	 * The browser's own focus scroll was leaving the row under the keyboard, and
+	 * extra padding didn't help. So while the input has focus, watch for the
+	 * visual viewport shrinking as the keyboard opens and lift the row back into
+	 * the visible strip if it ended up below it.
+	 */
+	const keepAboveKeyboard: Action<HTMLElement> = (row) => {
+		const viewport = window.visualViewport;
+		if (!viewport) return;
+
+		const reveal = () => {
+			const overlap =
+				row.getBoundingClientRect().bottom + 16 - (viewport.offsetTop + viewport.height);
+			if (overlap > 0) scrollBy({ top: overlap });
+		};
+		const watch = () => viewport.addEventListener('resize', reveal);
+		const unwatch = () => viewport.removeEventListener('resize', reveal);
+
+		row.addEventListener('focusin', watch);
+		row.addEventListener('focusout', unwatch);
+
+		return {
+			destroy() {
+				unwatch();
+				row.removeEventListener('focusin', watch);
+				row.removeEventListener('focusout', unwatch);
+			}
+		};
+	};
 </script>
 
 <!--
@@ -41,7 +71,7 @@
 >
 	<label for="subscribe-email">{label}</label>
 
-	<div class="row" use:sweepIn>
+	<div class="row" use:sweepIn use:keepAboveKeyboard>
 		<input
 			id="subscribe-email"
 			type="email"
