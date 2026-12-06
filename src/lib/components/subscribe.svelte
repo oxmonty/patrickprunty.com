@@ -110,7 +110,7 @@
 		min-width: 0;
 		/* The gap above the rule lives on the input, not the row, so a phone's
 		   focus scroll clears the keyboard by the whole row, not just the text. */
-		padding: 0 0 0.3rem;
+		padding: 0 0 0.6rem;
 		border: none;
 		background: none;
 		font: inherit;
