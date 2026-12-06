@@ -3,6 +3,7 @@
 
 	import EditorialPage from '$lib/components/editorial-page.svelte';
 	import EntryList from '$lib/components/entry-list.svelte';
+	import Subscribe from '$lib/components/subscribe.svelte';
 	import Seo from '$lib/components/seo.svelte';
 	import { pageMeta } from '$lib/config/pages';
 	import { site } from '$lib/config/site';
@@ -28,4 +29,9 @@
 
 <EditorialPage>
 	<EntryList tagline={meta.description} {entries} empty="Nothing listed here yet." />
+	<article>
+		<section class="cols">
+			<div><Subscribe /></div>
+		</section>
+	</article>
 </EditorialPage>
