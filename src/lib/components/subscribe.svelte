@@ -24,42 +24,6 @@
 
 		return { destroy: () => observer.disconnect() };
 	};
-
-	/**
-	 * The browser's own focus scroll was leaving the row under the keyboard, and
-	 * extra padding didn't help. So while the input has focus, watch for the
-	 * visual viewport shrinking as the keyboard opens and lift the row back into
-	 * the visible strip if it ended up below it.
-	 */
-	const keepAboveKeyboard: Action<HTMLElement> = (row) => {
-		const viewport = window.visualViewport;
-		if (!viewport) return;
-
-		// ponytail: fixed allowance for chrome (Chrome's bottom toolbar, the
-		// keyboard accessory bar) that visualViewport doesn't subtract; raise it if
-		// a browser's chrome is taller. env(safe-area-inset-bottom) is 0 here
-		// because app.html omits viewport-fit=cover.
-		const clearance = 72;
-
-		const reveal = () => {
-			const overlap =
-				row.getBoundingClientRect().bottom + clearance - (viewport.offsetTop + viewport.height);
-			if (overlap > 0) scrollBy({ top: overlap });
-		};
-		const watch = () => viewport.addEventListener('resize', reveal);
-		const unwatch = () => viewport.removeEventListener('resize', reveal);
-
-		row.addEventListener('focusin', watch);
-		row.addEventListener('focusout', unwatch);
-
-		return {
-			destroy() {
-				unwatch();
-				row.removeEventListener('focusin', watch);
-				row.removeEventListener('focusout', unwatch);
-			}
-		};
-	};
 </script>
 
 <!--
@@ -77,7 +41,7 @@
 >
 	<label for="subscribe-email">{label}</label>
 
-	<div class="row" use:sweepIn use:keepAboveKeyboard>
+	<div class="row" use:sweepIn>
 		<input
 			id="subscribe-email"
 			type="email"
@@ -113,6 +77,7 @@
 		display: flex;
 		align-items: baseline;
 		gap: 1rem;
+		padding-bottom: 0.3rem;
 	}
 
 	.row::after {
@@ -144,9 +109,10 @@
 	input {
 		flex: 1;
 		min-width: 0;
-		/* The gap above the rule lives on the input, not the row, so a phone's
-		   focus scroll clears the keyboard by the whole row, not just the text. */
-		padding: 0 0 0.6rem;
+		padding: 0;
+		/* Room the focus scroll leaves under the field, for Chrome on iOS's bottom
+		   toolbar. The inset is 0 unless app.html opts into viewport-fit=cover. */
+		scroll-margin-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 		border: none;
 		background: none;
 		font: inherit;
