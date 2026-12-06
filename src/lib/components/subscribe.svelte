@@ -77,7 +77,6 @@
 		display: flex;
 		align-items: baseline;
 		gap: 1rem;
-		padding-bottom: 0.3rem;
 	}
 
 	.row::after {
@@ -109,7 +108,9 @@
 	input {
 		flex: 1;
 		min-width: 0;
-		padding: 0;
+		/* The gap above the rule lives on the input, not the row, so a phone's
+		   focus scroll clears the keyboard by the whole row, not just the text. */
+		padding: 0 0 0.3rem;
 		border: none;
 		background: none;
 		font: inherit;
