@@ -35,9 +35,15 @@
 		const viewport = window.visualViewport;
 		if (!viewport) return;
 
+		// ponytail: fixed allowance for chrome (Chrome's bottom toolbar, the
+		// keyboard accessory bar) that visualViewport doesn't subtract; raise it if
+		// a browser's chrome is taller. env(safe-area-inset-bottom) is 0 here
+		// because app.html omits viewport-fit=cover.
+		const clearance = 72;
+
 		const reveal = () => {
 			const overlap =
-				row.getBoundingClientRect().bottom + 16 - (viewport.offsetTop + viewport.height);
+				row.getBoundingClientRect().bottom + clearance - (viewport.offsetTop + viewport.height);
 			if (overlap > 0) scrollBy({ top: overlap });
 		};
 		const watch = () => viewport.addEventListener('resize', reveal);
