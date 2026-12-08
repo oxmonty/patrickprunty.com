@@ -49,7 +49,7 @@ export const site = {
 	},
 	links: {
 		twitter: 'https://twitter.com/pprunty_',
-		github: 'https://github.com/pprunty',
+		github: 'https://github.com/orgs/oxmonty',
 		/** This site's own repository, linked from the footer's build hash. */
 		repo: 'https://github.com/oxmonty/patrickprunty.com',
 		substack: 'https://pprunty.substack.com',
@@ -78,7 +78,7 @@ export const site = {
 		'deltacomponents.dev',
 		'monty.so',
 		'x.com/pprunty_',
-		'github.com/pprunty',
+		'github.com/orgs/oxmonty',
 		'linkedin.com/in/patrickprunty',
 		'strava.com/athletes/72636452'
 	]
