@@ -49,7 +49,7 @@ export const site = {
 	},
 	links: {
 		twitter: 'https://twitter.com/pprunty_',
-		github: 'https://github.com/orgs/oxmonty',
+		github: 'https://github.com/oxmonty',
 		/** This site's own repository, linked from the footer's build hash. */
 		repo: 'https://github.com/oxmonty/patrickprunty.com',
 		substack: 'https://pprunty.substack.com',
