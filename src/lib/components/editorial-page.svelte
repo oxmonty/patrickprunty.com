@@ -175,22 +175,16 @@
 					{@render external(site.links.substack, 'Substack')} &middot;
 					{@render external(site.links.twitter, 'X')}
 				</nav>
-				<!-- Build the site was cut from; shelved until it earns its place here.
-				<span class="source"
-					>(source
-					<a
-						href="{site.links.repo}/tree/{__GIT_HASH__}"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="Browse the source at commit {__GIT_HASH__} (opens in a new tab)"
-						>{__GIT_HASH__}</a
-					>)</span
-				>
-				-->
 			</div>
 			<div>
 				&copy; {FOUNDED}&mdash;{currentYear}
-				{site.name}
+				{site.name}&nbsp;(<a
+					href="{site.links.repo}/tree/{__GIT_HASH__}"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Browse the source at commit {__GIT_HASH__} (opens in a new tab)"
+					>{__GIT_HASH__}</a
+				>)
 				<LastVisitor />
 				<UniqueVisitors />
 			</div>
@@ -505,10 +499,4 @@
 		}
 	}
 
-	/* Paired with the commented-out build line above: its own line, under the
-	   links it belongs with.
-	.source {
-		display: block;
-	}
-	*/
 </style>
