@@ -3,6 +3,7 @@
 	import Seo from '$lib/components/seo.svelte';
 	import { pageMeta } from '$lib/config/pages';
 	import { site } from '$lib/config/site';
+	import portrait from '../../static/portrait.svg?raw';
 
 	const meta = pageMeta('/');
 </script>
@@ -56,19 +57,22 @@
 			</div>
 
 			<div class="mobile-first">
-				<img
-					src="/portrait.svg"
-					alt="Patrick Prunty"
-					width="675"
-					height="675"
-					fetchpriority="high"
-				/>
+				<div class="portrait" role="img" aria-label="Patrick Prunty">
+					{@html portrait}
+				</div>
 			</div>
 		</section>
 	</article>
 </EditorialPage>
 
 <style>
+	.portrait :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: calc(100dvh - 2rem);
+	}
+
 	.signature-row {
 		display: flex;
 		justify-content: flex-end;
