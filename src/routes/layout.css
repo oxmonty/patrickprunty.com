@@ -407,6 +407,10 @@ body {
 		padding-top: 1rem;
 	}
 
+	.editorial footer {
+		padding-bottom: 3rem;
+	}
+
 	.editorial .masthead {
 		margin-bottom: 0;
 	}
