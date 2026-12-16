@@ -519,17 +519,15 @@ body {
  * Post body: prose keeps a readable measure while figures take the empty space
  * beside it.
  *
- * The wrapper carries the frame and the children take half of it each, so the
- * text and a floated figure tile inside it rather than spreading with the page.
- * Below 1024px there is no float to make room for and the children fall back to
- * a fixed measure, so the frame does nothing there.
+ * Keep the reading measure steady when media asides start floating.
  */
 .prose-editorial {
+	--post-measure: 36rem;
 	max-width: var(--post-frame);
 }
 
 .prose-editorial > * {
-	max-width: 42rem;
+	max-width: var(--post-measure);
 }
 
 .prose-editorial > :is(img, video, audio) {
@@ -538,26 +536,18 @@ body {
 }
 
 @media screen and (min-width: 1024px) {
-	/* Text takes the left half exactly. */
-	.prose-editorial > * {
-		max-width: 50%;
-	}
-
 	/*
 	 * Opt-in, not the default: media runs in the flow beneath the text it follows
 	 * unless it is marked as an aside, either by passing class="media-aside" to a
 	 * media component or by wrapping it in <div class="media-aside">.
 	 *
-	 * An aside hangs a gutter past the container's right edge. Two 50% grid
-	 * tracks plus a 3rem gap would total 100% + 3rem and give that for free, but
-	 * a contained float stops a gutter short, so the negative margin supplies
-	 * it.
+	 * Hang the aside a gutter past the frame so it fits beside the text.
 	 */
 	.prose-editorial .media-aside {
 		float: right;
 		/* Consecutive asides stack down the right rather than side by side. */
 		clear: right;
-		width: 50%;
+		width: min(50%, calc(100% - var(--post-measure)));
 		max-width: none;
 		margin: 1.4rem calc(-1 * var(--column-gap)) 1.4rem 0;
 	}
@@ -622,13 +612,36 @@ body {
 	height: auto;
 }
 
-/*
- * Line spacing is uniform at the site value. Tailwind Typography leaves several
- * elements looser than this — pre at 1.71, figcaption at 1.43, lead at 1.6 —
- * which read as inconsistent next to body copy inheriting 1.375.
- */
-.prose-editorial :is(p, li, ul, ol, dl, dd, blockquote, figcaption, table, th, td) {
+.prose-editorial :is(ul, ol, dl, dd, figcaption, table, th, td) {
 	line-height: 1.375;
+}
+
+.prose-editorial :is(p, li, blockquote) {
+	font-size: 1rem;
+	line-height: 1.55;
+}
+
+.editorial .prose-editorial p {
+	margin-block: 1.4em;
+}
+
+.editorial .prose-editorial p:first-child {
+	margin-block-start: 0;
+}
+
+.editorial .prose-editorial p:last-child {
+	margin-block-end: 0;
+}
+
+@media screen and (max-width: 800px) {
+	.prose-editorial {
+		--post-measure: 45ch;
+	}
+
+	.prose-editorial :is(p, li, blockquote) {
+		font-size: 0.9474rem;
+		line-height: 1.5;
+	}
 }
 
 .prose-editorial :not(pre) > code::before,
