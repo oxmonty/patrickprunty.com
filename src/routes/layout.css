@@ -642,7 +642,9 @@ body {
 		--post-measure: 45ch;
 	}
 
-	.prose-editorial :is(p, li, blockquote) {
+	.prose-editorial :is(p, li, blockquote),
+	.editorial .post-end,
+	.editorial .post-end h3 {
 		font-size: 0.9474rem;
 		line-height: 1.5;
 	}
