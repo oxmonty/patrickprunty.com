@@ -89,6 +89,11 @@
 	}
 
 	@media screen and (max-width: 800px) {
+		article p {
+			font-size: 0.9474rem;
+			line-height: 1.5;
+		}
+
 		.signature {
 			width: 210px;
 		}
