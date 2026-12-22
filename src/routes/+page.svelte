@@ -19,33 +19,28 @@
 		<section class="cols">
 			<div>
 				<p>
-					Hi, I'm Patrick Prunty, a <a href="/code">software engineer</a> and
-					<a href="/blog">writer</a>.
-				</p>
-				<p>
-					I'm currently based in London, where I work at
+					Hey, I’m Patrick, an Irish <a href="/code">software engineer</a> and
+					<a href="/blog">writer</a> from Dublin, currently based in London, where I work at
 					<a
-						href="https://www.spotify.com"
+						href="https://open.spotify.com"
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Spotify (opens in a new tab)"
 						>Spotify<span aria-hidden="true" class="external-arrow"></span></a
-					>, and I'm originally from Dublin, Ireland.
+					>.
 				</p>
 				<p>
-					Outside of work, I develop <a href="/projects">open-source projects</a>, compete in
+					Outside of work, I develop <a href="/projects">open-source software</a>, compete in
 					<a
 						href={site.links.strava}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Endurance sports events on Strava (opens in a new tab)"
-						>endurance sports events<span aria-hidden="true" class="external-arrow"></span
-						></a
-					>, and explore different forms of creative digital media.
+						aria-label="Endurance sports on Strava (opens in a new tab)"
+						>endurance sports<span aria-hidden="true" class="external-arrow"></span></a
+					>, and experiment with different forms of digital media.
 				</p>
-				<p>
-					If something you find here resonates with you or makes you think, feel free to reach out.
-				</p>
+				<p>Here is where I get to share my discoveries with you.</p>
+				<p>If you'd like to get in touch, don't hesitate; it would be lovely to hear from you.</p>
 
 				<!--
 					Ported from v1: drawn as a CSS mask rather than an <img>, so the mark
