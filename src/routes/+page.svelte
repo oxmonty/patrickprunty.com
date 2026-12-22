@@ -39,7 +39,7 @@
 						>endurance sports<span aria-hidden="true" class="external-arrow"></span></a
 					>, and experiment with different forms of digital media.
 				</p>
-				<p>Here is where I get to share my discoveries with you.</p>
+				<p>Here is where I share my discoveries with you.</p>
 				<p>If you'd like to get in touch, don't hesitate; it would be lovely to hear from you.</p>
 
 				<!--
