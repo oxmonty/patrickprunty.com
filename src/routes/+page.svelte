@@ -20,7 +20,7 @@
 			<div>
 				<p>
 					Hey, I’m Patrick, an Irish <a href="/code">software engineer</a> and
-					<a href="/blog">writer</a> from Dublin, currently based in London, where I work at
+					<a href="/blog">writer</a> from Dublin, now based in London and working at
 					<a
 						href="https://open.spotify.com"
 						target="_blank"
